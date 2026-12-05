@@ -181,6 +181,14 @@ USER QUESTION:
 
     return response.text
 
+# TODO: Make API POST endpoint for the app
+# TODO: Update README.md
+# TODO: Test the app on a proper company policy pdf
+# TODO: Make Evaluation Script that saves its results in results.csv
+# TODO: Write a report on failures and improvement recommendations
+# TODO: Make a demo video demonstrating the app
+# TODO: Make a LinkedIn post about the app
+
 
 if __name__ == "__main__":
 
