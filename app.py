@@ -1,5 +1,5 @@
 import os
-import fitz
+import pymupdf
 import faiss
 import numpy as np
 
@@ -14,7 +14,7 @@ client = genai.Client(
     api_key=os.getenv("GEMINI_API_KEY")
 )
 
-MODEL_NAME = "gemini-2.5-flash"
+MODEL_NAME = "models/gemini-3.5-flash-lite"
 
 # Initialize local embedding model
 embedding_model = SentenceTransformer(
@@ -32,7 +32,7 @@ def extract_pdf(pdf_path: str):
 
     pages = []
 
-    document = fitz.open(pdf_path)
+    document = pymupdf.open(pdf_path)
 
     for page_number, page in enumerate(document, start=1):
         text = page.get_text("text")
