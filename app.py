@@ -6,8 +6,11 @@ import numpy as np
 from dotenv import load_dotenv
 from sentence_transformers import SentenceTransformer
 from google import genai
+from huggingface_hub import login
 
 load_dotenv()
+
+# login(token=os.getenv("HF_TOKEN"))
 
 # Initialize Gemini
 client = genai.Client(
@@ -27,7 +30,7 @@ metadata = []
 index = None
 
 
-def extract_pdf(pdf_path: str):
+def extract_pdf(pdf_path: str) -> list[dict[str]]:
     """Extract text from a PDF, preserving page numbers."""
 
     pages = []
@@ -48,7 +51,7 @@ def extract_pdf(pdf_path: str):
     return pages
 
 
-def split_text(text: str, chunk_size=1000, overlap=200):
+def split_text(text: str, chunk_size=1000, overlap=200) -> list[str]:
     """Split text into overlapping chunks."""
 
     words = text.split()
@@ -66,7 +69,7 @@ def split_text(text: str, chunk_size=1000, overlap=200):
     return result
 
 
-def process_pdf(pdf_path):
+def process_pdf(pdf_path: str):
     """Extract, chunk and embed PDF content."""
 
     global index
@@ -106,10 +109,12 @@ def process_pdf(pdf_path):
     print(f"Processed {len(chunks)} chunks.")
 
 
-def retrieve_context(question, top_k=4):
+def retrieve_context(question: str, top_k: int = 4) -> list[dict[str]]:
     """Retrieve relevant PDF chunks."""
 
-    query_embedding = embedding_model.encode(
+    # question is put in a list because we want the query_embedding to be a 2D array
+    # FAISS needs a 2D array for searching
+    query_embedding = embedding_model.encode_query(
         [question],
         convert_to_numpy=True,
         normalize_embeddings=True
@@ -136,7 +141,7 @@ def retrieve_context(question, top_k=4):
     return results
 
 
-def ask_question(question):
+def ask_question(question: str) -> str:
     """Generate an answer using retrieved PDF context."""
 
     results = retrieve_context(question)
