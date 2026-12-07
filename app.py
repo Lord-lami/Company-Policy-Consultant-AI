@@ -1,10 +1,11 @@
-import os
+import os, socket, logging, json, csv, time
+
 import faiss
-import socket
-import logging, json
 
 from dotenv import load_dotenv
+
 from sentence_transformers import SentenceTransformer
+
 from google import genai
 from google.genai import types
 from google.genai.errors import ServerError
@@ -210,8 +211,6 @@ USER QUESTION:
         return {"error" : "The model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."}
 
 # TODO: Update README.md
-# TODO: Test the app on a proper company policy pdf
-# TODO: Make Evaluation Script that saves its results in results.csv
 # TODO: Write a report on failures and improvement recommendations
 # TODO: Make a demo video demonstrating the app
 # TODO: Make a LinkedIn post about the app
@@ -247,7 +246,7 @@ def run_api():
                         try:
                             request_data = json.loads(request_body)
                             question = request_data["question"]
-                            if question:
+                            if question and len(question) <= 1000:
                                 logging.debug("Question:", question)
                                 answer = ask_question(question)
                                 if answer.get("error"):
