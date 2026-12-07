@@ -1,5 +1,4 @@
 import os
-import pymupdf
 import faiss
 import socket
 import logging, json
