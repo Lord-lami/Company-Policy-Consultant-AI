@@ -83,7 +83,7 @@ def process_policy_sections():
     print(f"Processed {len(chunks)} chunks.")
 
 
-def retrieve_context(question: str, top_k: int = 4) -> list[dict[str]]:
+def retrieve_context(question: str, top_k: int = 4) -> list[dict]:
     """Retrieve relevant chunks."""
 
     # question is put in a list because we want the query_embedding to be a 2D array
@@ -94,10 +94,13 @@ def retrieve_context(question: str, top_k: int = 4) -> list[dict[str]]:
         normalize_embeddings=True
     ).astype("float32")
 
-    scores, indices = index.search(
-        query_embedding,
-        min(top_k, len(chunks))
-    )
+    if index:
+        scores, indices = index.search(
+            query_embedding,
+            min(top_k, len(chunks))
+        )
+    else:
+        return []
 
     results = []
 
