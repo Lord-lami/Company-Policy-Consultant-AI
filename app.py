@@ -1,4 +1,4 @@
-import os, socket, logging, json, csv, time
+import os, socket, logging, json
 
 import faiss
 
