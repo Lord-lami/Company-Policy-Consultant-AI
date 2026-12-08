@@ -134,6 +134,21 @@ If your have a `HF_TOKEN` uncomment line 14 and 26 of app.py to login for higher
 ```sh
 python3 -m venv venv
 ```
+- Activate the Virtual Environment
+
+- - Linux
+```sh
+source venv/bin/activate
+```
+
+- - Windows
+```sh
+venv/Scripts/activate
+```
+- Install requirements
+```sh
+python -m pip install -r requirements.txt
+```
 ## Usage
 - Change directory to Company-Policy-Consultant-AI folder
 - If not active, activate the Virtual Environment
