@@ -185,6 +185,7 @@ Below is how the assistant handles each one.
 
 
 ## Testing
+Note that running the testing script, test_app.py, will wipe the outcome and notes columns in results.csv.
 - Change directory to Company-Policy-Consultant-AI folder
 - If not active, activate the Virtual Environment
 
