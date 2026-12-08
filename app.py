@@ -4,6 +4,9 @@ import faiss
 
 from dotenv import load_dotenv
 
+# Use the cached sentence transformer
+# os.environ["HF_HUB_OFFLINE"] = "1"
+
 from sentence_transformers import SentenceTransformer
 
 from google import genai
@@ -31,6 +34,7 @@ client = genai.Client(
 )
 
 MODEL_NAME = "models/gemini-3.5-flash-lite"
+
 
 # Initialize local embedding model
 embedding_model = SentenceTransformer(
@@ -68,7 +72,8 @@ def process_policy_sections():
     embeddings = embedding_model.encode(
         chunks,
         convert_to_numpy=True,
-        normalize_embeddings=True
+        normalize_embeddings=True,
+        show_progress_bar=False
     )
 
     embeddings = embeddings.astype("float32")
@@ -91,7 +96,8 @@ def retrieve_context(question: str, top_k: int = 4) -> list[dict]:
     query_embedding = embedding_model.encode_query(
         [question],
         convert_to_numpy=True,
-        normalize_embeddings=True
+        normalize_embeddings=True,
+        show_progress_bar=False
     ).astype("float32")
 
     if index:
