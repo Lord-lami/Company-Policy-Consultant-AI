@@ -42,7 +42,9 @@ The Embedding Model is [all-MiniLM-L6-v2](https://huggingface.co/sentence-transf
 
 The project uses Facebook AI Similarity Search to retrieve 4 chunks.
 
-When the question cannot be answered with the provided context the models puts "The policy documents do not contain information about this." in the answer field.
+The LLM is set to always return JSON.
+
+When the question cannot be answered with the provided context the LLM puts "The policy documents do not contain information about this." in the answer field.
 
 ## Policies 
 - [01_annual_leave_policy.md](policies/01_annual_leave_policy.md)
